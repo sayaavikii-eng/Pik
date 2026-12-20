@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLPRO - Alat Teknikal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+header{background:#f97316;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px;opacity:.9}
+.search{padding:12px}.search input{width:100%;padding:12px;border-radius:10px;border:0;font-size:15px}
+.cats{display:flex;gap:8px;overflow:auto;padding:0 12px 12px}.cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:0;background:#1e293b;color:#fff;cursor:pointer}.cats button.on{background:#f97316}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 90px}
+.card{background:#1e293b;border-radius:12px;padding:12px}.card b{font-size:14px;display:block;min-height:36px}.card small{color:#94a3b8}.price{color:#f97316;font-weight:bold;margin:8px 0}.card button{width:100%;padding:9px;border:0;border-radius:8px;background:#f97316;color:#fff;font-weight:bold;cursor:pointer}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;color:#000;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.cart button{background:#25D366;border:0;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer}
+</style></head><body>
+<header><h1>🔧 VOLPRO</h1><p>Alat Teknikal • Malang • COD / Kirim</p></header>
+<div class="search"><input id="q" placeholder="Cari: kunci, gerinda, bor..." oninput="tampil()"></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="list"></div>
+<div class="cart"><span id="info">Keranjang: 0 | Total: Rp 0</span><button onclick="order()">PESAN WA ✅</button></div>
+<script>
+let data=[
+["Kunci Pas Set 14pcs","Peralatan",85000],["Kunci Ring Pas 8-24","Peralatan",125000],["Obeng Set 6pcs","Peralatan",45000],["Tang Kombinasi 8\"","Peralatan",55000],["Tang Potong","Peralatan",48000],["Palu 500gr","Peralatan",35000],["Gergaji Besi","Peralatan",40000],["Meteran 5m","Peralatan",25000],["Kunci Inggris 10\"","Peralatan",65000],["Kunci L Set","Peralatan",60000],
+["Bor Listrik 13mm","Mesin",325000],["Gerinda Tangan 4\"","Mesin",285000],["Mesin Las 450W","Mesin",750000],["Kompresor Mini","Mesin",950000],["Jigsaw Listrik","Mesin",310000],["Bor Baterai 12V","Mesin",450000],["Polisher 7\"","Mesin",390000],["Heat Gun","Mesin",145000],
+["Mata Bor Besi Set","Sparepart",75000],["Mata Gerinda Potong","Sparepart",15000],["Batu Gerinda","Sparepart",20000],["Kabel Las 5m","Sparepart",85000],["Kawat Las 2kg","Sparepart",65000],["Carbon Brush","Sparepart",25000],["Bearing 6202","Sparepart",30000],["V-Belt","Sparepart",35000],
+["Besi Hollow 4x4","Besi",65000],["Besi Siku 3cm","Besi",55000],["Plat Besi 2mm","Besi",95000],["Pipa Galvanis 1\"","Besi",75000],["Besi Beton 10mm","Besi",85000],["Kawat Ram","Besi",45000],["Engsel Pintu","Besi",15000],["Roda Gerobak","Besi",55000],
+["Cat Besi 1kg","Lainnya",55000],["Kuas 2\"","Lainnya",12000],["Amplas Set","Lainnya",20000],["Lem Besi","Lainnya",18000],["WD 400ml","Lainnya",35000],["Sarung Tangan","Lainnya",25000],["Kacamata Las","Lainnya",30000],["Masker Las","Lainnya",45000]
+];
+let kat=["Semua","Peralatan","Mesin","Sparepart","Besi","Lainnya"],aktif="Semua",cart=[];
+let cats=document.getElementById("cats");
+kat.forEach(k=>{let b=document.createElement("button");b.textContent=k;b.onclick=()=>{aktif=k;document.querySelectorAll(".cats button").forEach(x=>x.classList.remove("on"));b.classList.add("on");tampil()};if(k=="Semua")b.classList.add("on");cats.appendChild(b)});
+function tampil(){let q=document.getElementById("q").value.toLowerCase();let list=document.getElementById("list");list.innerHTML="";data.filter(d=>(aktif=="Semua"||d[1]==aktif)&&d[0].toLowerCase().includes(q)).forEach((d,i)=>{let div=document.createElement("div");div.className="card";div.innerHTML=`<b>${d[0]}</b><small>${d[1]} • Stok Ready</small><div class="price">Rp ${d[2].toLocaleString("id-ID")}</div><button onclick="tambah(${data.indexOf(d)})">+ KERANJANG</button>`;list.appendChild(div)})}
+function tambah(i){cart.push(data[i]);let t=cart.reduce((a,b)=>a+b[2],0);document.getElementById("info").textContent=`Keranjang: ${cart.length} | Total: Rp ${t.toLocaleString("id-ID")}`;alert(data[i][0]+" masuk keranjang")}
+function order(){if(!cart.length)return alert("Keranjang kosong!");let t=cart.reduce((a,b)=>a+b[2],0);let pesan="Halo VOLPRO, saya mau pesan:%0A"+cart.map(c=>"- "+c[0]+" Rp "+c[2].toLocaleString("id-ID")).join("%0A")+"%0A%0ATotal: Rp "+t.toLocaleString("id-ID")+"%0AAlamat: ";window.open("https://wa.me/6281234567890?text="+pesan)}
+tampil();
+</script></body></html>
