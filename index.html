@@ -65,3 +65,63 @@ if(now<=sup+2)s+="<b class='green'>Neng Support, Peluang BUY</b><br>";else if(no
 s+=`<h2>${skor>=1?"<span class='green'>SINYAL: BUY 📈</span>":skor<=-1?"<span class='red'>SINYAL: SELL 📉</span>":"<span class='yellow'>SINYAL: WAIT ⏳</span>"}</h2>`;
 document.getElementById("r3").innerHTML=s;}
 </script></body></html>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOLPRO MT5</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:#fff}
+header{background:#f97316;padding:16px;text-align:center;position:sticky;top:0}header h1{margin:0;font-size:22px}header p{margin:4px 0 0;font-size:13px}
+.box{background:#1e293b;margin:12px;padding:14px;border-radius:12px}
+label{font-size:13px;color:#94a3b8}input,select{width:100%;padding:11px;margin:6px 0 12px;border-radius:8px;border:0;font-size:15px;background:#0f172a;color:#fff}
+button.go{width:100%;padding:12px;border:0;border-radius:10px;background:#f97316;color:#fff;font-weight:bold;font-size:16px}
+.res{background:#0f172a;padding:12px;border-radius:10px;margin-top:12px;line-height:1.7;font-size:14px}.green{color:#22c55e}.red{color:#ef4444}.yellow{color:#facc15}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #334155;text-align:left}
+</style></head><body>
+<header><h1>📈 VOLPRO MT5</h1><p>Scroll Mudun, Kabeh Ono</p></header>
+
+<div class="box"><h3>1. Kalkulator Lot & SL / TP</h3>
+<label>Pair</label><select id="pair"><option value="0.1">XAUUSD (Gold)</option><option value="1">EURUSD</option><option value="1">GBPUSD</option><option value="1">USDJPY</option><option value="0.1">BTCUSD</option></select>
+<label>Balance $</label><input id="bal" type="number" value="100">
+<label>Risk %</label><input id="risk" type="number" value="2">
+<label>Entry</label><input id="entry" type="number" value="2650">
+<label>Stop Loss</label><input id="sl" type="number" value="2640">
+<label>Take Profit</label><input id="tp" type="number" value="2670">
+<button class="go" onclick="lot()">HITUNG LOT</button><div class="res" id="r0">Pencet HITUNG</div></div>
+
+<div class="box"><h3>2. Support / Resistance & Pivot</h3>
+<label>High Kemarin</label><input id="h" type="number" value="2660">
+<label>Low Kemarin</label><input id="l" type="number" value="2630">
+<label>Close Kemarin</label><input id="c" type="number" value="2650">
+<button class="go" onclick="pivot()">HITUNG S/R</button><div class="res" id="r1"></div></div>
+
+<div class="box"><h3>3. Risk Reward & Profit</h3>
+<label>Lot</label><input id="lot2" type="number" value="0.01">
+<label>SL Pips</label><input id="slp" type="number" value="100">
+<label>TP Pips</label><input id="tpp" type="number" value="200">
+<label>Nilai per Pip $</label><input id="pipv" type="number" value="0.1">
+<button class="go" onclick="rr()">HITUNG RR</button><div class="res" id="r2"></div></div>
+
+<div class="box"><h3>4. Sinyal Teknikal Cepat</h3>
+<label>Harga Sekarang</label><input id="now" type="number" value="2652">
+<label>RSI (0-100)</label><input id="rsi" type="number" value="65">
+<label>EMA 50</label><input id="ema" type="number" value="2645">
+<label>Support</label><input id="sup" type="number" value="2640">
+<label>Resistance</label><input id="resis" type="number" value="2670">
+<button class="go" onclick="sinyal()">CEK SINYAL</button><div class="res" id="r3"></div></div>
+
+<script>
+function lot(){let bal=+document.getElementById("bal").value,risk=+document.getElementById("risk").value,entry=+document.getElementById("entry").value,sl=+document.getElementById("sl").value,tp=+document.getElementById("tp").value,pipVal=+document.getElementById("pair").value;
+let riskUang=bal*risk/100;let slPips=Math.abs(entry-sl)*10||1;let tpPips=Math.abs(tp-entry)*10;
+let lotSize=(riskUang/(slPips*pipVal*100)).toFixed(2);let rr=(tpPips/slPips).toFixed(2);
+document.getElementById("r0").innerHTML=`Risk: <b>$${riskUang}</b><br>SL: <b class="red">${slPips} pips</b> | TP: <b class="green">${tpPips} pips</b><br>RR: <b class="yellow">1 : ${rr}</b><br><h2>LOT: ${lotSize}</h2>SL: ${sl} | TP: ${tp}<br>${rr>=2?'<b class="green">✅ LAYAK ENTRY</b>':'<b class="red">⚠️ RR Kurang</b>'`;}
+function pivot(){let H=+document.getElementById("h").value,L=+document.getElementById("l").value,C=+document.getElementById("c").value;let P=((H+L+C)/3).toFixed(2);let R1=((2*P)-L).toFixed(2),S1=((2*P)-H).toFixed(2),R2=(P+(H-L)).toFixed(2),S2=(P-(H-L)).toFixed(2);
+document.getElementById("r1").innerHTML=`<table><tr><td class="red">R2</td><td>${R2}</td></tr><tr><td class="red">R1</td><td>${R1}</td></tr><tr><td class="yellow"><b>Pivot</b></td><td><b>${P}</b></td></tr><tr><td class="green">S1</td><td>${S1}</td></tr><tr><td class="green">S2</td><td>${S2}</td></tr></table>Diatas Pivot = <b class="green">BUY</b> | Dibawah = <b class="red">SELL</b>`;}
+function rr(){let lot=+document.getElementById("lot2").value,sl=+document.getElementById("slp").value,tp=+document.getElementById("tpp").value,pv=+document.getElementById("pipv").value;
+let rugi=sl*pv*(lot/0.01),untung=tp*pv*(lot/0.01),ratio=(tp/sl).toFixed(2);
+document.getElementById("r2").innerHTML=`Kena SL: <b class="red">-$${rugi.toFixed(2)}</b><br>Kena TP: <b class="green">+$${untung.toFixed(2)}</b><br>RR: <b class="yellow">1 : ${ratio}</b>`;}
+function sinyal(){let now=+document.getElementById("now").value,rsi=+document.getElementById("rsi").value,ema=+document.getElementById("ema").value,sup=+document.getElementById("sup").value,res=+document.getElementById("resis").value;
+let s="",skor=0;if(now>ema){s+="Diatas EMA = <b class='green'>Trend Naik</b><br>";skor++}else{s+="Dibawah EMA = <b class='red'>Trend Turun</b><br>";skor--}
+if(rsi>=70)s+="RSI "+rsi+" = <b class='red'>OVERBOUGHT</b><br>";else if(rsi<=30)s+="RSI "+rsi+" = <b class='green'>OVERSOLD</b><br>";else s+="RSI "+rsi+" = <b class='yellow'>Netral</b><br>";
+if(now<=sup+2)s+="<b class='green'>Neng Support, Peluang BUY</b><br>";else if(now>=res-2)s+="<b class='red'>Neng Resistance, Peluang SELL</b><br>";else s+="Tengah, <b class='yellow'>WAIT</b><br>";
+s+=`<h2>${skor>=1?"<span class='green'>SINYAL: BUY 📈</span>":skor<=-1?"<span class='red'>SINYAL: SELL 📉</span>":"<span class='yellow'>SINYAL: WAIT ⏳</span>"}</h2>`;
+document.getElementById("r3").innerHTML=s;}
+</script></body></html>
